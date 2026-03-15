@@ -1,0 +1,19 @@
+[AutoRun]
+; --- Visual Clarity (The "Fashionable Resource") ---
+; Defines the name displayed for the USB drive
+label=Gemini USB-A Monitor Utility
+
+; Defines the icon for the drive (Requires a file named 'monitor.ico' on the USB root)
+icon=monitor.ico
+
+; --- The Execution Command (Logistical Entry Point) ---
+; This instructs Windows to execute a simple VBScript, which in turn
+; launches the python program. We use a VBScript as it offers a slightly 
+; more reliable cross-version launch method than directly calling Python.
+; NOTE: Windows must have Python installed and available in the PATH for this to work.
+open=launch_monitor.vbs
+shell\execute\command=launch_monitor.vbs
+
+; Define a custom option in the context menu
+shell\monitor\label=✨ Launch Monitor GUI (High Detail)
+shell\monitor\command=launch_monitor.vbs
